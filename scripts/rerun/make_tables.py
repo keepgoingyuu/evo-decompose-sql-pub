@@ -22,7 +22,7 @@ ORDER = ["gemini", "deepseek", "gpt41", "qwen25c7b", "gemma4"]  # by S0 accuracy
 BENCH = {"bird": r"\shortstack[l]{BIRD mod+chal\\\scriptsize EN, $n{=}609$}",
          "en": r"\shortstack[l]{Spider\\\scriptsize EN, $n{=}1{,}034$}",
          "zh-tw": r"\shortstack[l]{CSpider\\\scriptsize ZH-TW, $n{=}1{,}034$}",
-         "ja": r"\shortstack[l]{MultiSpider 2.0\\\scriptsize JA, $n{=}1{,}034$}"}
+         "ja": r"\shortstack[l]{MultiSpider\\\scriptsize JA, $n{=}1{,}034$}"}
 S = ["s0", "s1", "s2", "s3", "s4"]
 
 
@@ -93,7 +93,7 @@ def main() -> None:
 
     # ---- ablation ----
     ab = json.load(open(AN / "ablation.json"))
-    lab = {"v1": "V1 (canonical)", "v2": "V2 (reworded)", "v3": "V3 (few-shot)"}
+    lab = {"v1": "V1 (canonical)", "v2": "V2 (reworded)", "v3": "V3 (one-shot)"}
     for strat in ("s2", "s1"):
         lines = []
         groups = [(m, b) for m in ["gpt41", "deepseek", "qwen25c7b"] for b in ["en", "zh-tw", "ja"]

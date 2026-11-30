@@ -51,11 +51,11 @@
     "calls": 4.77
    },
    "always_s3": {
-    "acc": 35.04,
+    "acc": 35.24,
     "calls": 2.0
    },
    "always_s4": {
-    "acc": 36.85,
+    "acc": 37.44,
     "calls": 3.0
    },
    "exec_gate_s0_s1": {
@@ -67,40 +67,16 @@
     "acc": 43.68
    },
    "oracle_all": {
-    "acc": 52.41
+    "acc": 51.95
    }
   },
-  "rescue_ceiling": 13.69,
+  "rescue_ceiling": 13.23,
   "selectors": {
    "rule_v1": {
-    "acc": 38.82,
-    "delta": 0.1,
-    "rescue_pct": 0.7,
-    "calls": 1.36,
-    "info": "pre",
-    "ci": [
-     37.1,
-     40.56
-    ],
-    "auroc": NaN
-   },
-   "rule_v2": {
-    "acc": 38.23,
-    "delta": -0.49,
-    "rescue_pct": -3.6,
-    "calls": 1.54,
-    "info": "pre",
-    "ci": [
-     36.52,
-     39.97
-    ],
-    "auroc": NaN
-   },
-   "multiclass_dt": {
     "acc": 38.72,
     "delta": -0.0,
     "rescue_pct": -0.0,
-    "calls": 1.0,
+    "calls": 1.36,
     "info": "pre",
     "ci": [
      37.0,
@@ -108,15 +84,39 @@
     ],
     "auroc": NaN
    },
-   "multiclass_rf": {
-    "acc": 38.62,
-    "delta": -0.1,
-    "rescue_pct": -0.7,
-    "calls": 2.1,
+   "rule_v2": {
+    "acc": 38.33,
+    "delta": -0.39,
+    "rescue_pct": -3.0,
+    "calls": 1.54,
     "info": "pre",
     "ci": [
-     36.91,
-     40.36
+     36.61,
+     40.07
+    ],
+    "auroc": NaN
+   },
+   "multiclass_dt": {
+    "acc": 38.75,
+    "delta": 0.03,
+    "rescue_pct": 0.2,
+    "calls": 1.0,
+    "info": "pre",
+    "ci": [
+     37.04,
+     40.5
+    ],
+    "auroc": NaN
+   },
+   "multiclass_rf": {
+    "acc": 38.06,
+    "delta": -0.66,
+    "rescue_pct": -5.0,
+    "calls": 2.14,
+    "info": "pre",
+    "ci": [
+     36.35,
+     39.8
     ],
     "auroc": NaN
    },
@@ -169,45 +169,45 @@
     "auroc": 0.579
    },
    "cascade_dt": {
-    "acc": 39.21,
-    "delta": 0.49,
-    "rescue_pct": 3.6,
-    "calls": 1.82,
+    "acc": 39.15,
+    "delta": 0.43,
+    "rescue_pct": 3.2,
+    "calls": 1.81,
     "info": "pre",
     "ci": [
-     37.49,
-     40.96
+     37.43,
+     40.89
     ],
     "auroc": 0.568
    },
    "cascade_rf": {
-    "acc": 38.72,
-    "delta": -0.0,
-    "rescue_pct": -0.0,
-    "calls": 1.76,
+    "acc": 39.01,
+    "delta": 0.29,
+    "rescue_pct": 2.2,
+    "calls": 1.73,
     "info": "pre",
     "ci": [
-     37.0,
-     40.46
+     37.3,
+     40.76
     ],
     "auroc": 0.595
    },
    "cascade_gb": {
-    "acc": 38.62,
-    "delta": -0.1,
-    "rescue_pct": -0.7,
+    "acc": 38.52,
+    "delta": -0.2,
+    "rescue_pct": -1.5,
     "calls": 1.85,
     "info": "pre",
     "ci": [
-     36.91,
-     40.36
+     36.81,
+     40.26
     ],
     "auroc": 0.579
    },
    "emb_gate_lr": {
     "acc": 38.92,
     "delta": 0.2,
-    "rescue_pct": 1.4,
+    "rescue_pct": 1.5,
     "calls": 1.77,
     "info": "pre",
     "ci": [
@@ -219,7 +219,7 @@
    "emb_gate_gb": {
     "acc": 38.52,
     "delta": -0.2,
-    "rescue_pct": -1.4,
+    "rescue_pct": -1.5,
     "calls": 1.83,
     "info": "pre",
     "ci": [
@@ -267,7 +267,7 @@
    "xgate_rf": {
     "acc": 39.44,
     "delta": 0.72,
-    "rescue_pct": 5.3,
+    "rescue_pct": 5.5,
     "calls": 2.07,
     "info": "post-exec",
     "ci": [
@@ -373,11 +373,11 @@
      "calls": 4.77
     },
     "always_s3": {
-     "acc": 45.65,
+     "acc": 46.63,
      "calls": 2.0
     },
     "always_s4": {
-     "acc": 49.92,
+     "acc": 52.87,
      "calls": 3.0
     },
     "exec_gate_s0_s1": {
@@ -389,7 +389,7 @@
      "acc": 56.81
     },
     "oracle_all": {
-     "acc": 63.05
+     "acc": 60.76
     }
    },
    "qwen25c7b": {

@@ -171,17 +171,21 @@ def _call_gemini(prompt, cfg, seed=None, temperature=0.0):
     gen_cfg = {"temperature": temperature, "maxOutputTokens": int(os.environ.get("GEMINI_MAX_OUTPUT", "4096"))}
     if seed is not None:
         gen_cfg["seed"] = seed
+    # Client-side wait only; it does not change the request. A few BIRD S3/S4 calls at the
+    # 16384 budget took longer than 60 s and were left pending (IS revision, 2026-11-27).
+    wait = int(os.environ.get("GEMINI_TIMEOUT", cfg["timeout"]))
     r = requests.post(url, json={
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": gen_cfg,
-    }, timeout=cfg["timeout"])
+    }, timeout=wait)
     data = r.json()
     if "candidates" in data:
         cand = data["candidates"][0]
         um = data.get("usageMetadata", {})
         _LAST.meta = {"finish": cand.get("finishReason"), "in_tok": um.get("promptTokenCount"),
                       "out_tok": um.get("candidatesTokenCount"), "think_tok": um.get("thoughtsTokenCount"),
-                      "model_version": data.get("modelVersion"), "max_output": gen_cfg["maxOutputTokens"]}
+                      "model_version": data.get("modelVersion"), "max_output": gen_cfg["maxOutputTokens"],
+                      "timeout": wait}
         return cand["content"]["parts"][0]["text"]
     if "error" in data:
         raise RuntimeError(data["error"].get("message", str(data["error"])))

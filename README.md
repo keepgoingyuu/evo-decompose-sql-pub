@@ -13,7 +13,7 @@ produce every table and figure of the paper from those records.
 > An audit carried out in November 2026 found defects in the original evaluation
 > harness. The most consequential one removed the leading `WITH` clause of queries
 > written as common table expressions, so that they failed to execute; stored SQL was
-> also cut to 200 characters. About 51,000 of the 96,000 records were regenerated with
+> also cut to 200 characters. About 52,000 of the 96,000 records were regenerated with
 > the repaired harness, and several conclusions of the earlier version changed.
 > **The numbers of the paper come only from `results/rerun_2026_11/`.** The older
 > result directories are kept for provenance and are described under
@@ -167,6 +167,11 @@ shipped ones were computed with SQLite 3.45.3.
 | Figures 1 to 5 | `make_figures.py` | `figures/` |
 
 ### Regenerating records (optional, needs API keys or local models)
+
+Two cells were regenerated beyond `worklist.json`: the Gemini Flash records of S3 and S4 on
+BIRD that the worklist had left in place (290 and 321 records) were found, in a final audit,
+to have been produced on 12 February 2026 by `gemini-2.0-flash`, and were regenerated on
+27 November 2026, so both cells consist entirely of regenerated records.
 
 `scripts/rerun/build_worklist.py` derives `worklist.json` from the original result files;
 `rerun_cells.py` regenerates the listed records, `ablation_cells.py` the template variants

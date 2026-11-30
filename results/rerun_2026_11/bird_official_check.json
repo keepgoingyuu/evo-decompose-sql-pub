@@ -3,8 +3,8 @@
  "n": 19488,
  "agree": 19488,
  "agreement_pct": 100.0,
- "official_script_correct": 8324,
- "ours_correct": 8324,
+ "official_script_correct": 8360,
+ "ours_correct": 8360,
  "disagreements_by_source": {},
  "disagreements": []
 }
