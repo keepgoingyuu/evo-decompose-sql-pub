@@ -1,8 +1,8 @@
 """Figures 1-5 of the revised manuscript, generated from the analysis JSON files.
 
-For each figure a TikZ/pgfplots body is written to figures/src/, compiled inside an
+For each figure a TikZ/pgfplots body is written to IS投稿/figure_sources/, compiled inside an
 empty elsarticle page (so fonts and \\linewidth match the manuscript), and cropped to its ink
-with PyMuPDF. Output: figures/Figure_<n>.pdf (numbered by order of appearance).
+with PyMuPDF. Output: IS投稿/source_upload/Figure_<n>.pdf (numbered by order of appearance).
 
 Usage: python3 scripts/rerun/make_figures.py
 """
@@ -21,8 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import REPO  # noqa: E402
 
 AN = REPO / "results/rerun_2026_11/analysis"
-SRC = REPO / "figures/src"
-DST = REPO / "figures"
+SRC = REPO / "IS投稿/figure_sources"
+DST = REPO / "IS投稿/source_upload"
 ORDER = ["gemini", "deepseek", "gpt41", "qwen25c7b", "gemma4"]
 SHORT = {"gemini": "Gemini Flash", "deepseek": "DeepSeek-V4.1-F.", "gpt41": "GPT-4.1", "qwen25c7b": "Qwen2.5-C.-7B",
          "gemma4": "Gemma-3n-E4B"}
@@ -213,6 +213,7 @@ def build(name: str, body: str, out: Path) -> None:
             rect |= fitz.Rect(blk[:4])
         rect = (rect + (-2, -2, 2, 2)) & page.rect
         page.set_cropbox(rect)
+        page.set_mediabox(rect)  # crop for real: production tools read the MediaBox
         doc.save(out)
         print(f"{out.name}: {rect.width:.0f} x {rect.height:.0f} pt")
 

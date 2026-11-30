@@ -182,12 +182,12 @@ def main() -> None:
     for s, v in fit.items():
         print(f"  {s} {v}")
     # rank correlation between capability and S2 drop over all 20 panel cells
-    caps = [acc(b, m, "s0") for b in BENCHES for m in PANEL]
-    drops = [acc(b, m, "s0") - acc(b, m, "s2") for b in BENCHES for m in PANEL]
+    # integer counts of correct answers, not float accuracies: two models with the same
+    # drop in queries must be ranked as tied, which a difference of floats does not guarantee
+    cnt = lambda b, m, s: int(vec(M, b, m, s, rule).sum())  # noqa: E731
     out["cap_vs_s2drop"] = {b: [round(float(x), 3) for x in stats.spearmanr(
-        [acc(b, m, "s0") for m in PANEL], [acc(b, m, "s0") - acc(b, m, "s2") for m in PANEL])] for b in BENCHES}
+        [cnt(b, m, "s0") for m in PANEL], [cnt(b, m, "s0") - cnt(b, m, "s2") for m in PANEL])] for b in BENCHES}
     print(f"  Spearman(S0 accuracy, S2 drop) per benchmark (rho, p): {out['cap_vs_s2drop']}")
-    _ = caps, drops
 
     # --- depth ------------------------------------------------------------
     depth = defaultdict(lambda: [0, 0])

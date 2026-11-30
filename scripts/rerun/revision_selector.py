@@ -153,14 +153,31 @@ def main() -> None:
     base, ceil = R["always_s0"]["acc"], R["oracle_all"]["acc"] - R["always_s0"]["acc"]
     rows = {}
 
+    def paired(pick_of, ref_of) -> dict:
+        """Exact McNemar test of a selector against a reference rule on the same (model, query) records."""
+        from scipy.stats import binomtest
+        gain = loss = 0
+        for i, r in enumerate(records):
+            a, b = bool(r["correct"][pick_of(i, r)]), bool(r["correct"][ref_of(r)])
+            gain += a and not b
+            loss += b and not a
+        return {"gain": int(gain), "loss": int(loss),
+                "p": float(binomtest(gain, gain + loss).pvalue) if gain + loss else 1.0}
+
+    gate_ref = lambda r: "s1" if r["s0_exec_error"] else "s0"  # noqa: E731
+
     def add(name, res, info, calls):
-        rows[name] = {"acc": round(res["end_to_end_acc_pct"], 2), "delta": round(res["end_to_end_acc_pct"] - base, 2),
+        pk = res.get("pick_by_record")
+        pick_of = (lambda i, r: pk[i]) if pk is not None else (lambda i, r: res["rule_fn"](r["features"]))
+        rows[name] = {"vs_s0": paired(pick_of, lambda r: "s0"), "vs_exec_gate": paired(pick_of, gate_ref),
+                      "acc": round(res["end_to_end_acc_pct"], 2), "delta": round(res["end_to_end_acc_pct"] - base, 2),
                       "rescue_pct": round(100 * (res["end_to_end_acc_pct"] - base) / ceil, 1), "calls": calls,
                       "info": info, "ci": [round(x, 2) for x in res["wilson_ci_pct"]],
                       "auroc": round(res.get("gate_metrics", {}).get("auroc", float("nan")), 3)}
 
     for nm, fn in [("rule_v1", p3.rule_v1), ("rule_v2", p3.rule_v2)]:
         res = p3.evaluate_rule_selector(records, fn, nm)
+        res["rule_fn"] = fn
         add(nm, res, "pre", calls_pre(res["picks"], s2c))
     trees = {"dt": lambda **k: DecisionTreeClassifier(max_depth=5, random_state=SEED, **k),
              "rf": lambda **k: RandomForestClassifier(n_estimators=100, max_depth=5, class_weight="balanced",
@@ -211,6 +228,8 @@ def main() -> None:
         matched[nm] = {**res, "delta": round(res["acc"] - base, 2), "calls": calls, "info": info}
     out["bird_matched_cost"] = {"gate_calls": gate_calls, "k_post": k_post, "k_pre": k_pre, "selectors": matched}
     print(f"  matched cost ({gate_calls} calls/query):", {k: (v["acc"], v["delta"]) for k, v in matched.items()})
+    R["exec_gate_s0_s1"]["vs_s0"] = paired(lambda i, r: gate_ref(r), lambda r: "s0")
+    R["always_s1"]["vs_s0"] = paired(lambda i, r: "s1", lambda r: "s0")
     out["bird"] = {"refs": R, "rescue_ceiling": round(ceil, 2), "selectors": rows,
                    "per_model": {m: refs([r for r in records if r["model"] == m], s2c) for m in PANEL}}
 

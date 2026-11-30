@@ -54,6 +54,7 @@ results/rerun_2026_11/
     ├── matrix.jsonl                     one row per (benchmark, model, strategy, query): 95,820 rows
     ├── stats_strict.json                main table, paired tests, rankings, fits (strict rule)
     ├── stats_official.json              the same under each benchmark's official rule
+    ├── spider_default_mode.json         Spider-family tests repeated under the official script's default mode
     ├── selector_strict.json             selector study, including cross-lingual transfer
     ├── selector_official.json
     ├── ablation.json                    template ablation
@@ -163,6 +164,7 @@ shipped ones were computed with SQLite 3.45.3.
 | Arctic-Text2SQL-R1 on BIRD | `arctic_rerun.py` (generation), `build_matrix.py` | `arctic/*.jsonl` |
 | MAC-SQL against single strategies | `revision_macsql.py` | `macsql.json` |
 | Agreement with the official Spider script | `spider_official_check.py` (needs `exec_eval.py` of test-suite-sql-eval under `baselines/MAC-SQL/evaluation/`) | `spider_official_check.json` |
+| Significance tests under the official Spider script's default mode (DISTINCT removed) | `spider_default_mode_stats.py` (same requirement) | `analysis/spider_default_mode.json` |
 | Agreement with the official BIRD script | `bird_official_check.py --official <path to BIRD's evaluation.py>` | `bird_official_check.json` |
 | Figures 1 to 5 | `make_figures.py` | `figures/` |
 

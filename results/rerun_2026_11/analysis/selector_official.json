@@ -44,7 +44,12 @@
    },
    "always_s1": {
     "acc": 42.76,
-    "calls": 2.0
+    "calls": 2.0,
+    "vs_s0": {
+     "gain": 150,
+     "loss": 161,
+     "p": 0.5707521090500363
+    }
    },
    "always_s2": {
     "acc": 40.62,
@@ -61,7 +66,12 @@
    "exec_gate_s0_s1": {
     "acc": 44.3,
     "calls": 1.21,
-    "trigger_pct": 10.64
+    "trigger_pct": 10.64,
+    "vs_s0": {
+     "gain": 36,
+     "loss": 0,
+     "p": 2.9103830456733704e-11
+    }
    },
    "oracle_s0_or_s1": {
     "acc": 48.05
@@ -73,6 +83,16 @@
   "rescue_ceiling": 12.91,
   "selectors": {
    "rule_v1": {
+    "vs_s0": {
+     "gain": 55,
+     "loss": 51,
+     "p": 0.7709189909371129
+    },
+    "vs_exec_gate": {
+     "gain": 42,
+     "loss": 74,
+     "p": 0.0038069274291090776
+    },
     "acc": 43.25,
     "delta": 0.13,
     "rescue_pct": 1.0,
@@ -85,6 +105,16 @@
     "auroc": NaN
    },
    "rule_v2": {
+    "vs_s0": {
+     "gain": 81,
+     "loss": 88,
+     "p": 0.6445422120603317
+    },
+    "vs_exec_gate": {
+     "gain": 69,
+     "loss": 112,
+     "p": 0.001720572729494384
+    },
     "acc": 42.89,
     "delta": -0.23,
     "rescue_pct": -1.8,
@@ -97,6 +127,16 @@
     "auroc": NaN
    },
    "multiclass_dt": {
+    "vs_s0": {
+     "gain": 1,
+     "loss": 2,
+     "p": 1.0
+    },
+    "vs_exec_gate": {
+     "gain": 1,
+     "loss": 38,
+     "p": 1.4551915228366852e-10
+    },
     "acc": 43.09,
     "delta": -0.03,
     "rescue_pct": -0.3,
@@ -109,6 +149,16 @@
     "auroc": NaN
    },
    "multiclass_rf": {
+    "vs_s0": {
+     "gain": 129,
+     "loss": 118,
+     "p": 0.524674921906404
+    },
+    "vs_exec_gate": {
+     "gain": 112,
+     "loss": 137,
+     "p": 0.1281076929595021
+    },
     "acc": 43.48,
     "delta": 0.36,
     "rescue_pct": 2.8,
@@ -121,6 +171,16 @@
     "auroc": NaN
    },
    "multiclass_gb": {
+    "vs_s0": {
+     "gain": 0,
+     "loss": 0,
+     "p": 1.0
+    },
+    "vs_exec_gate": {
+     "gain": 0,
+     "loss": 36,
+     "p": 2.9103830456733704e-11
+    },
     "acc": 43.12,
     "delta": -0.0,
     "rescue_pct": -0.0,
@@ -133,6 +193,16 @@
     "auroc": NaN
    },
    "gate_dt": {
+    "vs_s0": {
+     "gain": 118,
+     "loss": 100,
+     "p": 0.24951574528641382
+    },
+    "vs_exec_gate": {
+     "gain": 91,
+     "loss": 109,
+     "p": 0.22924659725971622
+    },
     "acc": 43.71,
     "delta": 0.59,
     "rescue_pct": 4.6,
@@ -145,6 +215,16 @@
     "auroc": 0.6
    },
    "gate_rf": {
+    "vs_s0": {
+     "gain": 99,
+     "loss": 81,
+     "p": 0.20499173682591762
+    },
+    "vs_exec_gate": {
+     "gain": 76,
+     "loss": 94,
+     "p": 0.1921364654339772
+    },
     "acc": 43.71,
     "delta": 0.59,
     "rescue_pct": 4.6,
@@ -157,6 +237,16 @@
     "auroc": 0.617
    },
    "gate_gb": {
+    "vs_s0": {
+     "gain": 112,
+     "loss": 113,
+     "p": 1.0
+    },
+    "vs_exec_gate": {
+     "gain": 85,
+     "loss": 122,
+     "p": 0.01215791585368379
+    },
     "acc": 43.09,
     "delta": -0.03,
     "rescue_pct": -0.3,
@@ -169,6 +259,16 @@
     "auroc": 0.602
    },
    "cascade_dt": {
+    "vs_s0": {
+     "gain": 123,
+     "loss": 103,
+     "p": 0.20618059158239535
+    },
+    "vs_exec_gate": {
+     "gain": 97,
+     "loss": 113,
+     "p": 0.3006104461467382
+    },
     "acc": 43.78,
     "delta": 0.66,
     "rescue_pct": 5.1,
@@ -181,6 +281,16 @@
     "auroc": 0.6
    },
    "cascade_rf": {
+    "vs_s0": {
+     "gain": 102,
+     "loss": 90,
+     "p": 0.4273545893965868
+    },
+    "vs_exec_gate": {
+     "gain": 82,
+     "loss": 106,
+     "p": 0.09319121392242556
+    },
     "acc": 43.51,
     "delta": 0.39,
     "rescue_pct": 3.1,
@@ -193,6 +303,16 @@
     "auroc": 0.617
    },
    "cascade_gb": {
+    "vs_s0": {
+     "gain": 113,
+     "loss": 113,
+     "p": 1.0
+    },
+    "vs_exec_gate": {
+     "gain": 86,
+     "loss": 122,
+     "p": 0.015031765413701796
+    },
     "acc": 43.12,
     "delta": -0.0,
     "rescue_pct": -0.0,
@@ -205,6 +325,16 @@
     "auroc": 0.602
    },
    "emb_gate_lr": {
+    "vs_s0": {
+     "gain": 116,
+     "loss": 102,
+     "p": 0.3786462859772508
+    },
+    "vs_exec_gate": {
+     "gain": 89,
+     "loss": 111,
+     "p": 0.13736665086863076
+    },
     "acc": 43.58,
     "delta": 0.46,
     "rescue_pct": 3.6,
@@ -217,6 +347,16 @@
     "auroc": 0.606
    },
    "emb_gate_gb": {
+    "vs_s0": {
+     "gain": 118,
+     "loss": 113,
+     "p": 0.7924798849312887
+    },
+    "vs_exec_gate": {
+     "gain": 87,
+     "loss": 118,
+     "p": 0.03588773130337706
+    },
     "acc": 43.28,
     "delta": 0.16,
     "rescue_pct": 1.3,
@@ -229,6 +369,16 @@
     "auroc": 0.584
    },
    "embhc_gate_lr": {
+    "vs_s0": {
+     "gain": 114,
+     "loss": 99,
+     "p": 0.3374419437229782
+    },
+    "vs_exec_gate": {
+     "gain": 89,
+     "loss": 110,
+     "p": 0.1560854757677101
+    },
     "acc": 43.61,
     "delta": 0.49,
     "rescue_pct": 3.8,
@@ -241,6 +391,16 @@
     "auroc": 0.591
    },
    "embhc_gate_gb": {
+    "vs_s0": {
+     "gain": 126,
+     "loss": 114,
+     "p": 0.47775175630333605
+    },
+    "vs_exec_gate": {
+     "gain": 96,
+     "loss": 120,
+     "p": 0.11738910292726171
+    },
     "acc": 43.51,
     "delta": 0.39,
     "rescue_pct": 3.1,
@@ -253,6 +413,16 @@
     "auroc": 0.576
    },
    "xgate_gb": {
+    "vs_s0": {
+     "gain": 108,
+     "loss": 93,
+     "p": 0.3234117938996339
+    },
+    "vs_exec_gate": {
+     "gain": 72,
+     "loss": 93,
+     "p": 0.11920519026070316
+    },
     "acc": 43.61,
     "delta": 0.49,
     "rescue_pct": 3.8,
@@ -265,6 +435,16 @@
     "auroc": 0.681
    },
    "xgate_rf": {
+    "vs_s0": {
+     "gain": 94,
+     "loss": 70,
+     "p": 0.072170985905729
+    },
+    "vs_exec_gate": {
+     "gain": 58,
+     "loss": 70,
+     "p": 0.33093582894221363
+    },
     "acc": 43.91,
     "delta": 0.79,
     "rescue_pct": 6.1,
@@ -277,6 +457,16 @@
     "auroc": 0.684
    },
    "xgate_embhc_gb": {
+    "vs_s0": {
+     "gain": 113,
+     "loss": 99,
+     "p": 0.3719802555250081
+    },
+    "vs_exec_gate": {
+     "gain": 77,
+     "loss": 99,
+     "p": 0.11317914307274325
+    },
     "acc": 43.58,
     "delta": 0.46,
     "rescue_pct": 3.6,

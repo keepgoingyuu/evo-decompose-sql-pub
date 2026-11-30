@@ -513,6 +513,7 @@ def train_multiclass(records: list, folds: list, clf_name: str, clf_template) ->
     s0_correct_total = 0
     n_evaluated = 0
     picks_total = Counter()
+    pick_by_record = {}  # record position -> strategy picked (for paired tests)
     importances = []
 
     for train_q_set, test_q_set in folds:
@@ -526,6 +527,7 @@ def train_multiclass(records: list, folds: list, clf_name: str, clf_template) ->
 
         for i, pred in zip(test_idx, preds):
             picks_total[pred] += 1
+            pick_by_record[int(i)] = str(pred)
             n_evaluated += 1
             if records[i]["correct"].get(pred, False):
                 end_to_end_correct += 1
@@ -567,6 +569,7 @@ def train_multiclass(records: list, folds: list, clf_name: str, clf_template) ->
         "rescue_pp": rescue_pp,
         "wilson_ci_pct": [ci_lo * 100, ci_hi * 100],
         "picks": dict(picks_total),
+        "pick_by_record": pick_by_record,
         "classifier_metrics": {
             "classes": classes,
             "confusion_matrix": cm.tolist(),
@@ -605,6 +608,7 @@ def train_binary_gate(records: list, folds: list, clf_name: str, clf_template,
     s0_correct_total = 0
     n_evaluated = 0
     picks_total = Counter()
+    pick_by_record = {}  # record position -> strategy picked (for paired tests)
     importances = []
 
     for train_q_set, test_q_set in folds:
@@ -627,6 +631,7 @@ def train_binary_gate(records: list, folds: list, clf_name: str, clf_template,
         for i, pred in zip(test_idx, preds):
             pick = "s0" if pred == 0 else fallback
             picks_total[pick] += 1
+            pick_by_record[int(i)] = pick
             n_evaluated += 1
             if records[i]["correct"].get(pick, False):
                 end_to_end_correct += 1
@@ -670,6 +675,7 @@ def train_binary_gate(records: list, folds: list, clf_name: str, clf_template,
         "rescue_pp": rescue_pp,
         "wilson_ci_pct": [ci_lo * 100, ci_hi * 100],
         "picks": dict(picks_total),
+        "pick_by_record": pick_by_record,
         "gate_metrics": {
             "confusion_matrix": cm.tolist(),
             "precision_s0_succeed": float(p_per[0]),
@@ -705,6 +711,7 @@ def train_cascade(records: list, folds: list, clf_name: str, clf_template) -> di
     s0_correct_total = 0
     n_evaluated = 0
     picks_total = Counter()
+    pick_by_record = {}  # record position -> strategy picked (for paired tests)
 
     # Aggregated rescue metrics across folds
     rescue_y_true_agg = {s: [] for s in rescue_priority}
@@ -783,6 +790,7 @@ def train_cascade(records: list, folds: list, clf_name: str, clf_template) -> di
                     pick = "s1"
 
             picks_total[pick] += 1
+            pick_by_record[int(i)] = pick
             n_evaluated += 1
             if records[i]["correct"].get(pick, False):
                 end_to_end_correct += 1
@@ -846,6 +854,7 @@ def train_cascade(records: list, folds: list, clf_name: str, clf_template) -> di
         "rescue_pp": rescue_pp,
         "wilson_ci_pct": [ci_lo * 100, ci_hi * 100],
         "picks": dict(picks_total),
+        "pick_by_record": pick_by_record,
         "gate_metrics": {
             "confusion_matrix": gate_cm.tolist(),
             "precision_s0_succeed": float(p_g[0]),
